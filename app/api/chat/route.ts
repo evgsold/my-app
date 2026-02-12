@@ -16,7 +16,7 @@ export async function POST(req: Request) {
 
     const genAI = new GoogleGenerativeAI(apiKey);
     
-    const modelId = 'gemini-2.5-flash-image';
+    const modelId = 'gemini-3-pro-image-preview';
 
     const model = genAI.getGenerativeModel({ 
       model: modelId, 
@@ -54,9 +54,6 @@ export async function POST(req: Request) {
       Guidance Scale: ${settings.guidanceScale}
       Output Count: ${settings.outputCount}
       Negative Prompt: ${settings.negativePrompt}
-      
-      If the user explicitly asks to GENERATE an image, reply with exactly: [IMAGE_GENERATION: <detailed_prompt>]
-      where <detailed_prompt> is a refined description of the image to generate based on their request.
     `;
     
     parts.push({ text: `${systemContext}\n\n${message}` });
