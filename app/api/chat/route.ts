@@ -16,7 +16,7 @@ export async function POST(req: Request) {
 
     const genAI = new GoogleGenerativeAI(apiKey);
     
-    const modelId = 'gemini-3-pro-image-preview';
+    const modelId = 'gemini-2.5-pro-image';
 
     const model = genAI.getGenerativeModel({ 
       model: modelId, 
@@ -63,10 +63,12 @@ export async function POST(req: Request) {
 
     // Add attachments if any
     if (attachments && Array.isArray(attachments)) {
+      console.log(`Processing ${attachments.length} attachments`);
       for (const att of attachments) {
         // att is "data:image/png;base64,..."
         const match = att.match(/^data:(.*?);base64,(.*)$/);
         if (match) {
+          console.log(`Attachment added: ${match[1]}`);
           parts.push({
             inlineData: {
               mimeType: match[1],
@@ -77,6 +79,7 @@ export async function POST(req: Request) {
       }
     }
 
+    console.log(`Sending message with ${parts.length} parts`);
     const result = await chat.sendMessage(parts);
     const response = await result.response;
     const text = response.text();
